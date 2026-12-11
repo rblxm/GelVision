@@ -12,7 +12,7 @@ GelVision is a desktop analysis tool for hydrogel swelling and rupture experimen
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.10 or newer (tested on Python 3.13)
 - macOS or Windows
 - A video file (`.mp4` or `.mov`)
 
@@ -123,7 +123,7 @@ where r(t) is the reference signal and β is fitted by least squares.
 - A marker-based watershed separates pieces that touch.
 
 ### Lineage Tracking
-Each rupture event links a parent fragment to its daughters. A valid event increases the piece count by 1 or 2. The tracker checks mass conservation: daughter areas should sum to roughly the parent area. The result is a lineage tree that can be viewed as an interactive mindmap or a Graphviz diagram.
+Each rupture event links a parent fragment to its daughters. For each event, the app reports a mass balance: the total daughter area compared with the parent area. The result is a lineage tree that can be viewed as an interactive mindmap or a Graphviz diagram.
 
 ## Output Files
 
@@ -159,7 +159,7 @@ GelVision/
 - **Port 8501 already in use:** Stop the old instance. The macOS launcher does this automatically. On Windows, close the old console window.
 - **Video will not open:** Check that the file is `.mp4` or `.mov` and that it is not still being copied. Re-encode to H.264 if OpenCV cannot read it.
 - **Scan is slow on Windows:** Seeking in some Windows video backends is slow. Lowering the scan resolution or using a video re-encoded with frequent keyframes can help.
-- **Dependencies fail to install:** Confirm `python --version` reports 3.10 or newer. Delete the `venv/` folder and run the launcher again.
+- **Dependencies fail to install:** Confirm `python --version` (macOS: `python3 --version`) reports 3.10 or newer. On macOS, delete the `venv/` folder and run the launcher again. On Windows, reinstall Python with **Add python.exe to PATH** checked, then run the launcher again.
 
 ## Credits
 
