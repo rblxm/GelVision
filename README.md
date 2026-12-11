@@ -34,7 +34,13 @@ macOS is the supported platform. Windows support is unfinished (see the Windows 
 
 On first run, the launcher creates a `venv/` folder and installs the packages in `requirements.txt`. This takes a few minutes. Later runs start faster. The app opens at `http://localhost:8501`.
 
-If macOS blocks the script, right-click it and choose **Open**.
+If macOS blocks the script, or double-clicking does nothing, run it from Terminal instead. Type `bash `, drag `run_gelvision.command` into the Terminal window, and press Return. If macOS still blocks it, remove the download flag once from the GelVision folder:
+
+```bash
+xattr -d com.apple.quarantine run_gelvision.command
+```
+
+The first run prints progress while it installs packages. Wait until it shows the Streamlit address. The browser opens automatically; if it doesn't, open `http://localhost:8501` yourself.
 
 ### Windows
 
