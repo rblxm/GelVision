@@ -1,0 +1,137 @@
+/* GelVision Modern Lab Theme - Szczepanski Polymer Lab */
+
+/* UV Accent Top Header Bar - Top Border Gradient (Does NOT collapse header height) */
+header[data-testid="stHeader"] {
+    border-top: 5px solid transparent !important;
+    border-image: linear-gradient(90deg, #18453B 0%, #22B14C 35%, #7030A0 70%, #FD0FFD 100%) 1 !important;
+    background-color: #FFFFFF !important;
+}
+
+/* Suppress running status animation */
+[data-testid="stStatusWidget"],
+.stStatusWidget {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Main Container Adjustments */
+.block-container {
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+    max-width: 95% !important;
+}
+
+/* Custom Metric Cards */
+div[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 0.65rem;
+    padding: 0.85rem 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border-top: 3px solid #7030A0;
+}
+
+div[data-testid="stMetric"]:nth-child(even) {
+    border-top: 3px solid #22B14C;
+}
+
+/* Primary Button with UV Purple Gradient */
+button[kind="primary"] {
+    background: linear-gradient(135deg, #7030A0 0%, #9333EA 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 0.5rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 4px rgba(112, 48, 160, 0.25) !important;
+    transition: all 0.15s ease-in-out !important;
+}
+
+button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #581C87 0%, #7E22CE 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 8px rgba(112, 48, 160, 0.35) !important;
+}
+
+/* Secondary Button (MSU Green Outline) */
+button[kind="secondary"] {
+    border: 1px solid #CBD5E1 !important;
+    color: #1E293B !important;
+    border-radius: 0.5rem !important;
+    font-weight: 500 !important;
+    transition: all 0.15s ease-in-out !important;
+}
+
+button[kind="secondary"]:hover {
+    border-color: #18453B !important;
+    color: #18453B !important;
+    background-color: #F8FAFC !important;
+}
+
+/* Rupture Event Badges */
+.rupture-badge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FAF5FF;
+    border: 1px solid #E9D5FF;
+    border-left: 4px solid #7030A0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+    color: #581C87;
+    font-weight: 500;
+}
+
+.rupture-badge-time {
+    font-weight: 700;
+    color: #7030A0;
+}
+
+/* Fragment Inspection Cards & Badges */
+.fragment-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 12px;
+}
+
+.lineage-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 9999px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+}
+
+.badge-parent {
+    background-color: #FDF2F8;
+    color: #BE185D;
+    border: 1px solid #F472B6;
+}
+
+.badge-active {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #86EFAC;
+}
+
+.badge-cleaved {
+    background-color: #F3E8FF;
+    color: #6B21A8;
+    border: 1px solid #D8B4FE;
+}
+
+.lineage-trail {
+    font-size: 0.92rem;
+    color: #334155;
+    background-color: #F8FAFC;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #E2E8F0;
+    margin-bottom: 12px;
+}

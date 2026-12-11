@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script src="./plotly.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    #plot-container {
+      width: 100%;
+      height: 350px;
+    }
+  </style>
+</head>
+<body>
+  <div id="plot-container"></div>
+  <script>
+    let isInitialized = false;
+    let gd = document.getElementById('plot-container');
+
+    // Official Streamlit Custom Component protocol implementation
+    function sendToStreamlit(type, data) {
+      window.parent.postMessage(Object.assign({
+        isStreamlitMessage: true,
+        type: type
+      }, data), "*");
+    }
+
+    function notifyReady() {
+      sendToStreamlit("streamlit:componentReady", { apiVersion: 1 });
+    }
+
+    function notifyFrameHeight(height) {
+      sendToStreamlit("streamlit:setFrameHeight", { height: height || 355 });
+    }
+
+    function initPlot(baselineSec, xEnd, yLow, yHigh) {
+      const traceDelta = {
+        x: [],
+        y: [],
+        mode: 'lines',
+        name: 'Frame Delta (Δ)',
+        line: { color: '#7030A0', width: 2.2 },
+        hoverinfo: 'skip'
+      };
+
+      const traceThresh = {
+        x: [],
+        y: [],
+        mode: 'lines',
+        name: 'Noise Floor',
+        line: { color: '#DC2626', width: 1.8, dash: 'dash' },
+        hoverinfo: 'skip'
+      };
+
+      const layout = {
+        margin: { l: 45, r: 20, t: 25, b: 35 },
+        xaxis: {
+          title: 'Time (s)',
+          range: [baselineSec, xEnd],
+          showgrid: true,
+          gridcolor: '#F1F5F9',
+          zeroline: false,
+          fixedrange: true
+        },
+        yaxis: {
+          title: 'Optical Difference (Δ)',
+          range: [yLow, yHigh],
+          showgrid: true,
+          gridcolor: '#F1F5F9',
+          zeroline: false,
+          fixedrange: true
+        },
+        plot_bgcolor: '#FFFFFF',
+        paper_bgcolor: '#FFFFFF',
+        showlegend: true,
+        legend: {
+          orientation: 'h',
+          yanchor: 'bottom',
+          y: 1.02,
+          xanchor: 'right',
+          x: 1.0
+        }
+      };
+
+      const config = {
+        responsive: true,
+        displayModeBar: false,
+        staticPlot: true
+      };
+
+      Plotly.newPlot(gd, [traceDelta, traceThresh], layout, config).then(() => {
+        isInitialized = true;
+        notifyFrameHeight(355);
+      });
+    }
+
+    window.addEventListener("message", function(event) {
+      if (!event.data || event.data.type !== "streamlit:render") return;
+      const args = event.data.args;
+      if (!args) return;
+
+      const baselineSec = args.baseline_sec || 0;
+      const xEnd = args.x_end || (baselineSec + 15);
+      const yLow = args.y_low || 1.8;
+      const yHigh = args.y_high || 4.2;
+      const newTimes = args.new_times || [];
+      const newDeltas = args.new_deltas || [];
+      const newThreshs = args.new_threshs || [];
+      const reset = args.reset || false;
+
+      if (!isInitialized || reset) {
+        initPlot(baselineSec, xEnd, yLow, yHigh);
+        if (newTimes.length > 0) {
+          Plotly.extendTraces(gd, {
+            x: [newTimes, newTimes],
+            y: [newDeltas, newThreshs]
+          }, [0, 1]);
+        }
+        return;
+      }
+
+      // In-place trace extension without DOM reload or white flash
+      if (newTimes.length > 0) {
+        Plotly.extendTraces(gd, {
+          x: [newTimes, newTimes],
+          y: [newDeltas, newThreshs]
+        }, [0, 1]);
+      }
+
+      // Smooth axis bounds updates
+      Plotly.relayout(gd, {
+        'xaxis.range[0]': baselineSec,
+        'xaxis.range[1]': xEnd,
+        'yaxis.range[0]': yLow,
+        'yaxis.range[1]': yHigh
+      });
+
+      notifyFrameHeight(355);
+    });
+
+    // Notify Streamlit immediately upon script execution that frontend is ready
+    notifyReady();
+    notifyFrameHeight(355);
+  </script>
+</body>
+</html>
