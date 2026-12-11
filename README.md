@@ -18,6 +18,8 @@ GelVision is a desktop analysis tool for hydrogel swelling and rupture experimen
 
 ## Install and Run
 
+macOS is the supported platform. Windows support is unfinished (see the Windows section below).
+
 ### macOS
 
 1. Download this repository (green **Code** button, then **Download ZIP**) and unzip it, or run `git clone https://github.com/rblxm/GelVision.git`.
@@ -35,6 +37,8 @@ On first run, the launcher creates a `venv/` folder and installs the packages in
 If macOS blocks the script, right-click it and choose **Open**.
 
 ### Windows
+
+**Note:** Windows support is unfinished. The launcher and app run, but Windows video seeking is slow and the Windows setup has not been tested end to end. macOS is the supported platform for now.
 
 1. Install Python 3.10 or newer from [python.org](https://www.python.org/downloads/). Check **Add python.exe to PATH** during installation.
 2. Download and unzip this repository, or clone it with Git.
